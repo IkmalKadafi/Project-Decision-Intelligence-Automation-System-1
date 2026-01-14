@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Intelligence Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="assets/entropiata-logo.png" alt="Entropiata Logo" class="nav-logo">
+                <div class="nav-brand-text">
+                    <h1>Decision Intelligence</h1>
+                    <p class="nav-subtitle">Retail Analytics System</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <button class="nav-link active" data-page="dashboard">
+                    <span class="icon">📈</span>
+                    Dashboard
+                </button>
+                <button class="nav-link" data-page="data">
+                    <span class="icon">📋</span>
+                    Data Explorer
+                </button>
+                <button class="nav-link" data-page="recommendations">
+                    <span class="icon">💡</span>
+                    Recommendations
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="page-header">
+                <h2>Performance Dashboard</h2>
+                <p>Visual analytics and key performance indicators</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🔴</div>
+                    <div class="stat-content">
+                        <h3 id="high-alerts-count">0</h3>
+                        <p>HIGH Alerts</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🟡</div>
+                    <div class="stat-content">
+                        <h3 id="medium-alerts-count">0</h3>
+                        <p>MEDIUM Alerts</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🟢</div>
+                    <div class="stat-content">
+                        <h3 id="low-alerts-count">0</h3>
+                        <p>LOW Alerts</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-content">
+                        <h3 id="total-products">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <!-- Row 1: Pie Charts -->
+                <div class="chart-card chart-row1 chart-pie">
+                    <h3>Alert Distribution</h3>
+                    <canvas id="alertChart"></canvas>
+                </div>
+                <div class="chart-card chart-row1 chart-pie">
+                    <h3>Customer Segmentation</h3>
+                    <canvas id="customerChart"></canvas>
+                </div>
+
+                <!-- Row 2: Bar Charts -->
+                <div class="chart-card chart-row2">
+                    <h3>Top 10 Products by Revenue</h3>
+                    <canvas id="productsChart"></canvas>
+                </div>
+                <div class="chart-card chart-row2">
+                    <h3>Revenue by Country (Top 10)</h3>
+                    <canvas id="countryChart"></canvas>
+                </div>
+
+                <!-- Row 3: Trend Charts -->
+                <div class="chart-card chart-row3">
+                    <h3>Week-over-Week Change Trend</h3>
+                    <canvas id="wowChart"></canvas>
+                </div>
+                <div class="chart-card chart-row3">
+                    <h3>Alert Timeline</h3>
+                    <canvas id="alertTimelineChart"></canvas>
+                </div>
+
+                <!-- Row 4: Revenue Trend (Full Width) -->
+                <div class="chart-card chart-row4">
+                    <h3>Weekly Revenue Trend</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Insights Section -->
+            <div class="insights-section">
+                <h3>🔍 Key Insights</h3>
+                <div class="insights-grid" id="insights-container">
+                    <!-- Insights will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Explorer Page -->
+        <div id="data-page" class="page">
+            <div class="page-header">
+                <h2>Data Explorer</h2>
+                <p>Browse and search through datasets</p>
+            </div>
+
+            <!-- Data Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-table="decision_output">Decision Output</button>
+                <button class="tab" data-table="fact_sales">Fact Sales</button>
+                <button class="tab" data-table="dim_product">Products</button>
+                <button class="tab" data-table="dim_customer">Customers</button>
+            </div>
+
+            <!-- Search and Controls -->
+            <div class="table-controls">
+                <input type="text" id="search-input" placeholder="🔍 Search..." class="search-box">
+                <div class="table-info">
+                    <span id="table-rows-info">0 rows</span>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container">
+                <table id="data-table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button id="prev-page" class="btn-secondary">← Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-page" class="btn-secondary">Next →</button>
+            </div>
+        </div>
+
+        <!-- Recommendations Page -->
+        <div id="recommendations-page" class="page">
+            <div class="page-header">
+                <h2>Recommendations & Alerts</h2>
+                <p>Actionable insights and decision support</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Alerts</button>
+                <button class="filter-btn" data-filter="HIGH">🔴 HIGH</button>
+                <button class="filter-btn" data-filter="MEDIUM">🟡 MEDIUM</button>
+                <button class="filter-btn" data-filter="LOW">🟢 LOW</button>
+            </div>
+
+            <!-- Alerts Container -->
+            <div id="alerts-container" class="alerts-grid">
+                <!-- Alert cards will be dynamically inserted here -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading data...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data-loader.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -2,7 +2,7 @@
 
 **Professional consulting portfolio project demonstrating end-to-end decision intelligence capabilities for retail analytics**
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
 [![Data](https://img.shields.io/badge/Data-UCI%20Online%20Retail-green.svg)](https://archive.ics.uci.edu/ml/datasets/online+retail)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
